@@ -93,5 +93,5 @@ footer p{margin:0}
  .proof{grid-template-columns:1fr 1fr}.two{grid-template-columns:minmax(0,1fr)}
  .tag{font-size:13px;padding:3px 8px}
 }
-@media(max-width:600px){nav a:not(.pill){display:none}nav{padding:3px}.names{font-size:17px}dt{font-size:48px}}
+@media(max-width:600px){nav a:not(.pill):not(.git){display:none}nav{padding:3px}.names{font-size:17px}dt{font-size:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
