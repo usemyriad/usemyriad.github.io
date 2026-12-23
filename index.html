@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myriad · AI agents that ask before they spend</title>
+<meta name="description" content="Put a whole AI team on one job, watch them work live, and see the most it can cost before you say yes. For Mac.">
+<meta property="og:title" content="Myriad">
+<meta property="og:description" content="AI agents that ask before they spend. For Mac.">
+<meta property="og:image" content="https://usemyriad.github.io/board.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101012">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:dark;--canvas:#101012;--panel:#18181b;--card:#1c1c1e;--control:#27272b;--line:rgb(255 255 255/8%);--text:#f5f5f7;--soft:#a1a1a7;--lime:#c8f03c;--ink:#192009}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--text);font:17px/1.55 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+a{color:var(--text);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+h1,h2{letter-spacing:-.025em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);font-weight:600}
+h2{font-size:clamp(27px,3.4vw,36px);font-weight:600}
+h3{font-size:17px;font-weight:600;margin:0 0 4px}
+p{margin:0;color:var(--soft);text-wrap:pretty}
+img,video{display:block;width:100%;height:auto}
+header .wrap{display:flex;align-items:center;gap:12px;height:72px}
+header img{width:32px}
+header strong{font-size:19px;letter-spacing:-.02em;margin-right:auto}
+header a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0 10px 12px}
+header a:hover{color:var(--text)}
+.hero{padding:64px 0 48px}
+.hero p{font-size:20px;max-width:600px;margin:20px 0 28px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.button{display:inline-block;background:var(--lime);color:var(--ink);font-weight:600;text-decoration:none;border-radius:999px;padding:13px 24px}
+.button:hover{background:#d6f76a}
+.small{font-size:14px}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.sample{font-size:14px;margin-top:12px}
+section{padding:72px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.pair p{margin-top:16px;max-width:440px}
+.pair .narrow{max-width:420px;width:100%;margin-inline:auto}
+.flip>:first-child{order:2}
+.top p{margin:16px 0 28px;max-width:600px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;margin-top:32px}
+.panel{background:var(--panel);border-block:1px solid var(--line)}
+ol{margin:20px 0 0;padding-left:22px;color:var(--soft)}
+li{padding:4px 0 4px 4px}
+li b{color:var(--text);font-weight:600}
+code{display:block;font:13px/1.5 "SF Mono",ui-monospace,monospace;color:var(--text);background:var(--control);border-radius:12px;padding:12px 16px;margin-top:10px;overflow-wrap:anywhere}
+.get{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.get p{margin:16px 0 24px}
+.get .small{margin:16px 0 0}
+footer{padding:32px 0 48px;font-size:14px;color:var(--soft)}
+.maker{display:flex;align-items:center;gap:14px;margin-bottom:20px;font-size:16px;color:var(--text)}
+.maker img{width:48px}
+.maker .name{width:140px}
+@media(max-width:800px){
+ body{font-size:16px}
+ .hero{padding:36px 0 32px}.hero p{font-size:18px}
+ section{padding:48px 0}
+ .pair,.get,.facts{grid-template-columns:1fr;gap:32px}
+ .facts{gap:24px}
+ .flip>:first-child{order:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.eyebrow{font-size:15px;color:var(--soft);margin:0 0 14px}
+.eyebrow b{color:var(--lime);font-weight:600}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-block:1px solid var(--line);padding:28px 0;margin-top:56px}
+.proof b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.proof span{display:block;color:var(--soft);font-size:15px;margin-top:6px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.steps li{counter-increment:s;padding:0}
+.steps li::before{content:counter(s);display:block;color:var(--lime);font-size:22px;font-weight:600;margin-bottom:10px}
+.steps b{display:block;margin-bottom:4px}
+.pair ul{margin:20px 0 0;padding-left:20px;color:var(--soft);max-width:440px}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.names li{background:var(--control);border-radius:999px;padding:8px 16px;font-size:15px}
+.center{max-width:760px}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);font-weight:400;color:var(--soft)}
+th{color:var(--text);font-weight:500;width:42%}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;padding:18px 0}
+details p{padding:0 0 20px;max-width:680px}
+.end{text-align:left}
+.end p{margin:16px 0 28px;max-width:560px}
+@media(max-width:800px){.proof,.steps{grid-template-columns:1fr 1fr}.proof b{font-size:28px}.proof{margin-top:36px}}
+@media(max-width:480px){.steps{grid-template-columns:1fr;gap:24px}th{width:46%}header a[href="#how"]{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="mark.png" alt="" width="237" height="230"><strong>Myriad</strong><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#download">Download</a></div></header>
+<main>
+<div class="wrap hero">
+ <h1>AI agents that ask before they spend.</h1>
+ <p>Put a whole AI team on one job. Watch them design, build and review it live, and see the most it can cost before you say yes.</p>
+ <div class="go"><a class="button" href="#download">Download for Mac</a><span class="small" style="color:var(--soft)">Free early release. Apple silicon, macOS 13 or later.</span></div>
+</div>
+<div class="wrap">
+ <div class="shot"><img src="board.png" width="1800" height="1118" alt="The Myriad Board. Atlas, the leader, has given tasks to a designer and a developer, who are both working. The run has used 8 cents of a 1 dollar limit, including money on hold."></div>
+ <p class="sample">Screenshots show the real app with a sample job, model and prices.</p>
+ <div class="proof">
+  <div><b>0 of 64</b><span>virus scanners flagged version 0.19.0. <a href="#scan">See the scan</a></span></div>
+  <div><b>277 of 277</b><span>automated tests passed</span></div>
+  <div><b>11</b><span>AI providers and local apps to choose from</span></div>
+  <div><b>Zero</b><span>tracking, ads or Myriad accounts</span></div>
+ </div>
+</div>
+
+<section class="wrap" id="how">
+ <h2>One job in. A finished file out.</h2>
+ <ol class="steps">
+  <li><b>Say what you want</b>“Make a landing page for my coffee shop.” That’s enough to start.</li>
+  <li><b>Atlas makes the plan</b>Your team leader splits the job and picks who does what.</li>
+  <li><b>You approve it</b>Edit a task, leave one out, or stop. The maximum cost is right there.</li>
+  <li><b>The team delivers</b>Agents work side by side, check the result and hand you the file.</li>
+ </ol>
+</section>
+
+<section class="wrap pair">
+ <div><h2>You see the price before you say yes</h2><p>No guessing what the agents are up to or what it might cost. The plan and the maximum come first.</p>
+  <ul><li>Rewrite any task before an agent sees it.</li><li>Leave out the ones you don’t need.</li><li>Press Stop all at any moment.</li><li>Want less clicking? Auto-run lets you approve one maximum for the whole run.</li></ul></div>
+ <div class="shot narrow"><img loading="lazy" src="approve.png" width="1040" height="1440" alt="Reviewing Atlas's plan. Two tasks can be edited or unticked, with a maximum cost of 0.084 dollars above the Approve 2 tasks button."></div>
+</section>
+
+<section class="wrap pair flip">
+ <div><h2>Build your dream team</h2><p>Designer, developer, tester, reviewer, or a role you invent. Give each agent its own instructions and its own model.</p>
+  <ul><li>Up to 8 agents, or 12 with workers.</li><li>Up to four working at the same moment.</li><li>Mix companies: a strong model to lead, cheaper ones to help.</li><li>Add a backup model for when a provider is down.</li><li>Save the team and use it again.</li></ul></div>
+ <div class="shot narrow"><img loading="lazy" src="team.png" width="1040" height="1436" alt="The Team window with Atlas the leader, Iris the designer, Finn the developer, Tess the tester and Sage the reviewer."></div>
+</section>
+
+<section class="wrap pair">
+ <div><h2>Budgets that say no for you</h2><p>Set a limit for the day, week and month. Myriad warns you at 80% and won’t start a request that could go over.</p>
+  <ul><li>Limits for each run and each agent too.</li><li>No confirmed price means no paid request.</li><li>See your spending by agent, team, model or day.</li><li>Export it all to a spreadsheet.</li></ul></div>
+ <div class="shot narrow"><img loading="lazy" src="budgets.png" width="1040" height="860" alt="The Budgets window with 2 dollars a day, 8 dollars a week and 20 dollars a month."></div>
+</section>
+
+<section class="wrap top">
+ <h2>Real files, not just chat</h2><p>Agents make web pages and documents you can open, compare and export. Not quite right? Request changes and get version 2.</p>
+ <div class="shot"><img loading="lazy" src="page.png" width="1800" height="1118" alt="A finished landing page for a coffee shop open beside the Board, with Export and Request changes buttons."></div>
+</section>
+
+<section class="wrap top">
+ <h2>Watch the whole show</h2><p>A team makes a game night invitation, reviews it and fixes it. At the end, Replay takes you back through every step. Two minutes, no sound. The AI replies in this video were written in advance.</p>
+ <div class="shot"><video controls preload="none" playsinline poster="done.png" width="1440" height="900" src="game-night.mp4" aria-label="Screen recording of Myriad making a game night invitation"></video></div>
+</section>
+
+<section class="wrap">
+ <h2>Bring the AI you already use</h2>
+ <p style="margin-top:16px;max-width:600px">Use your own API key and pay your provider directly. Myriad adds nothing to the price. Or run local models on your Mac.</p>
+ <ul class="names"><li>OpenAI</li><li>Claude</li><li>Gemini</li><li>DeepSeek</li><li>Mistral</li><li>OpenRouter</li><li>Groq</li><li>Cerebras</li><li>Cloudflare Workers AI</li><li>Ollama</li><li>LM Studio</li><li>Any OpenAI-compatible address</li></ul>
+</section>
+
+<section class="panel" id="scan"><div class="wrap top">
+ <h2>64 virus scanners. Zero flags.</h2>
+ <p>VirusTotal ran the Myriad 0.19.0 app past 64 security tools on 22 December 2026. None of them flagged it. Don’t take our word for it: <a href="https://www.virustotal.com/gui/file/f62904b8fac07aada9d1511f5e55da3205ce02dcb228be7e60051195db311f15">open the live report</a>.</p>
+ <a class="shot" href="https://www.virustotal.com/gui/file/f62904b8fac07aada9d1511f5e55da3205ce02dcb228be7e60051195db311f15" style="display:block"><img loading="lazy" src="virustotal.png" width="1250" height="796" alt="VirusTotal report: 0 of 64, no security vendors flagged this file as malicious. Avast, AVG, BitDefender, ClamAV, CrowdStrike Falcon and others show Undetected."></a>
+ <p class="small" style="margin:16px 0 0;max-width:720px">This scan is of version 0.19.0. The download is now 0.19.2, which adds security and other fixes and hasn’t been scanned yet. No scan can promise that a file is safe.</p>
+</div></section>
+
+<section class="wrap" id="safety">
+ <h2>Your keys and your Mac stay yours</h2>
+ <div class="facts">
+  <div><h3>Keys live in macOS Keychain</h3><p>That’s Apple’s own password storage. They’re never written to a plain file, and only go to the provider they belong to.</p></div>
+  <div><h3>Agents can’t touch your Mac</h3><p>They can’t open your files, run commands or browse the web. They can only do nine things inside Myriad, like make a page or ask you a question.</p></div>
+  <div><h3>Each agent sees only its part</h3><p>An agent gets its own task and what’s shared with it, not your whole conversation.</p></div>
+  <div><h3>Nothing goes to us</h3><p>Myriad has no server, account or analytics. Your jobs go straight to the AI provider you choose, under its terms.</p></div>
+  <div><h3>Stop means stop</h3><p>Stop all cancels every agent at once. If Myriad crashes or closes, it never sends a request again by itself.</p></div>
+  <div><h3>Deleting asks first</h3><p>Clearing a run, removing a connection and deleting a team all need your OK.</p></div>
+ </div>
+</section>
+
+<section class="wrap">
+ <h2>We tried hard to break it</h2>
+ <table>
+  <tr><th scope="row">900 random team runs</th><td>Checked that every paid call had been approved</td></tr>
+  <tr><th scope="row">3,000 damaged AI replies</th><td>Cut off, scrambled and endless answers, all handled safely</td></tr>
+  <tr><th scope="row">100,000 saved requests</th><td>About a year of heavy use. Version 0.19.0 opened in 2.5 seconds</td></tr>
+  <tr><th scope="row">13 security problems</th><td>Found in our own audit of 0.19.0. 12 are fixed in 0.19.1. The last is partly fixed and needs Apple’s developer certificate</td></tr>
+  <tr><th scope="row">A clean macOS 13</th><td>In a virtual machine, the 0.19.2 download opened, saved a test key in Keychain and chatted with a free local model</td></tr>
+  <tr><th scope="row">12 main screens</th><td>No problems found by an automated accessibility check</td></tr>
+ </table>
+ <p class="sample">These are our own tests. All but the macOS 13 one used simulated AI providers.</p>
+</section>
+
+<section class="wrap get" id="download">
+ <div>
+  <h2>Meet your team</h2>
+  <p>Try Demo mode first. It’s a recorded example that works offline and needs no key. Then connect your own and give Atlas a real job.</p>
+  <a class="button" href="https://github.com/ezyastral-cmyk/myriad/releases/download/v0.19.2/Myriad-0.19.2-mac-arm64.zip">Download Myriad 0.19.2</a>
+  <p class="small">120 MB zip. Tested with free AI models running locally, but not with paid providers yet, so start with a small limit. Small local models can fail bigger team jobs.</p>
+ </div>
+ <div>
+  <h3>Opening it the first time</h3>
+  <p style="margin:4px 0 0">macOS will block Myriad at first, because this version hasn’t been through Apple’s paid developer check yet. To open it:</p>
+  <ol>
+   <li>Unzip it and move Myriad to Applications.</li>
+   <li>Open it once, then close the warning.</li>
+   <li>Go to <b>System Settings → Privacy &amp; Security</b> and choose <b>Open Anyway</b>. macOS asks for your Mac password.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="wrap center" style="margin-left:max(20px,calc((100% - 1120px)/2))">
+ <h2 style="margin-bottom:16px">Good questions</h2>
+ <details><summary>Is Myriad free?</summary><p>Yes, this early release is free. You pay your AI provider for what you use, or nothing with Demo mode and local models.</p></details>
+ <details><summary>Can it spend more than I approved?</summary><p>Myriad won’t start a request that could go over your limits, using the prices you confirmed. Your provider’s final bill can differ if its prices do, so set a limit with your provider too.</p></details>
+ <details><summary>Where is my work saved?</summary><p>On your Mac. Myriad doesn’t encrypt saved runs, so anyone who can use your Mac account could read them.</p></details>
+ <details><summary>Is it open source?</summary><p>Not at the moment. This page shows the virus scan, the tests and the file’s fingerprint so you can check as much as possible yourself.</p></details>
+ <details><summary>How do I check my download?</summary><p>In Terminal, run shasum -a 256 on the zip. It should show:</p><code style="margin:-8px 0 20px">bddc8ec6c118b7d68a50624d373e068b1af375db371a8c713ef34651503ad928</code></details>
+ <details><summary>Something broke. Who do I tell?</summary><p><a href="https://github.com/ezyastral-cmyk/myriad/issues">Open an issue on GitHub</a> or message carotte0724 on Discord.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><p class="maker"><span>Made by</span><img src="montra-mark.png" alt="" width="236" height="233"><img class="name" src="montra-name.png" alt="MONTRA" width="620" height="60"></p>Myriad isn’t affiliated with the AI providers it connects to, or with VirusTotal.</div></footer>
+</body>
+</html>
